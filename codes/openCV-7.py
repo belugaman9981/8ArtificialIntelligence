@@ -14,6 +14,7 @@ cam.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG')) # MJPG, YUY2, H264
 
 while True:
     ignore, frame = cam.read()  
+    frame[140:220, 280:360] = (0, 0, 0)
     grayFrame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) 
     cv2.imshow('My WEBcam', grayFrame)
     cv2.moveWindow('My WEBcam', 0, 0)

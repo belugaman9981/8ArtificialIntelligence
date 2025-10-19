@@ -2,8 +2,8 @@ import cv2
 
 print(cv2.__version__)
 
-width = 320
-height = 180
+width = 640
+height = 360
 # SIZE
 
 cam = cv2.VideoCapture(0, cv2.CAP_DSHOW)

@@ -1,0 +1,25 @@
+import cv2
+
+print(cv2.__version__)
+
+width = 320
+height = 180
+# SIZE
+
+cam = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+cam.set(cv2.CAP_PROP_FRAME_WIDTH, width) # WIDTH
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT, height) # HEIGHT
+cam.set(cv2.CAP_PROP_FPS, 30) # FPS
+cam.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG')) # MJPG, YUY2, H264
+
+while True:
+    ignore, frame = cam.read()  
+    grayFrame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) 
+    cv2.imshow('My WEBcam', grayFrame)
+    cv2.moveWindow('my WEBcam', 0, 0)
+    
+    if cv2.waitKey(1) & 0xff == ord('q'):
+        break
+    
+    
+cam.release()

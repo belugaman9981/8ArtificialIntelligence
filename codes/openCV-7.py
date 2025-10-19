@@ -23,7 +23,7 @@ while True:
     frame[140:220, 250:390] = (255, 0, 0)
     cv2.rectangle(frame, (250, 140), (390, 220), (0, 255, 0), 4)
     cv2.circle(frame, int(width / 2), int(height / 2), myRadius, myColor, myThick)
-    cv2.putText(frame, myText, (120, 60), cv2.FONT_HERSHEY_COMPLEX, 2, (255, 0, 0), 2)
+    cv2.putText(frame, myText, (120, 60), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 0, 255), 1)
     cv2.imshow('My WEBcam', frame)
     cv2.moveWindow('My WEBcam', 0, 0)
     

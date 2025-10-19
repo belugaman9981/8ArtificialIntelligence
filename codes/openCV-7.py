@@ -10,6 +10,8 @@ myRadius = 30
 myColor = (0, 0, 0)
 myThick = 2
 
+myText = "PaRIs"
+
 cam = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 cam.set(cv2.CAP_PROP_FRAME_WIDTH, width) # WIDTH
 cam.set(cv2.CAP_PROP_FRAME_HEIGHT, height) # HEIGHT
@@ -21,6 +23,7 @@ while True:
     frame[140:220, 250:390] = (255, 0, 0)
     cv2.rectangle(frame, (250, 140), (390, 220), (0, 255, 0), 4)
     cv2.circle(frame, int(width / 2), int(height / 2), myRadius, myColor, myThick)
+    cv2.putText(frame, myText, (120, 60), cv2.FONT_HERSHEY_COMPLEX, 2, (255, 0, 0), 2)
     cv2.imshow('My WEBcam', frame)
     cv2.moveWindow('My WEBcam', 0, 0)
     
